@@ -4,26 +4,31 @@ var assert = require('assert');
 var review = require('./review.js');
 var qr = require('./qr.js');
 
-// 1. Check presets & languages
+// 1. Check presets, age groups & languages
 var NEW_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJ2erNOgDtDTkRNxhAPcpBW-Q';
 assert.strictEqual(review.GOOGLE_REVIEW_URL, NEW_REVIEW_URL);
 assert(review.TREATMENTS.some(function (t) { return t.id === 'other'; }), 'Must include Other option');
+assert.strictEqual(review.AGE_GROUPS.length, 3, 'Must include child, adult, old age groups');
 
 ['hinglish', 'hindi', 'english'].forEach(function (lang) {
-  review.TREATMENTS.forEach(function (t) {
-    var out = review.buildReview({
-      treatmentId: t.id,
-      customReason: t.id === 'other' ? 'slip disc' : '',
-      language: lang
+  review.AGE_GROUPS.forEach(function (age) {
+    review.TREATMENTS.forEach(function (t) {
+      var out = review.buildReview({
+        ageGroup: age.id,
+        treatmentId: t.id,
+        customReason: t.id === 'other' ? 'slip disc' : '',
+        language: lang
+      });
+      assert(out.text.length > 15, 'Review too short for ' + lang + '/' + age.id + '/' + t.id);
+      assert(!out.text.includes('{reason}'), 'Unreplaced placeholder');
+      assert(!out.text.includes('..'), 'No extra dots allowed');
+      assert(!out.text.includes('—'), 'No em-dashes allowed');
+      assert(!/\s{2,}/.test(out.text), 'No double spaces: ' + out.text);
+      assert(/partap|dr\s*saab|doctor|clinic|प्रताप|डॉक्टर|क्लिनिक/i.test(out.text), 'Missing clinic/doctor reference: ' + out.text);
+      if (t.id === 'other') {
+        assert(out.text.includes('slip disc'), 'Custom reason missing in ' + lang);
+      }
     });
-    assert(out.text.length > 15, 'Review too short for ' + lang + '/' + t.id);
-    assert(!out.text.includes('{reason}'), 'Unreplaced placeholder');
-    assert(!out.text.includes('..'), 'No extra dots allowed');
-    assert(!out.text.includes('—'), 'No em-dashes allowed');
-    assert(!/\s{2,}/.test(out.text), 'No double spaces: ' + out.text);
-    if (t.id === 'other') {
-      assert(out.text.includes('slip disc'), 'Custom reason missing in ' + lang);
-    }
   });
 });
 

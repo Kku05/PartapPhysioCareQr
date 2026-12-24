@@ -201,7 +201,12 @@
     </div>
 
     <div class="section">
-      <span class="label">1. Reason of visit</span>
+      <span class="label">1. Patient</span>
+      <div class="chips" id="ageChips"></div>
+    </div>
+
+    <div class="section">
+      <span class="label">2. Reason of visit</span>
       <div class="chips" id="treatmentChips"></div>
       <div class="other-wrap" id="otherWrap">
         <input
@@ -209,14 +214,14 @@
           class="other-input"
           type="text"
           maxlength="60"
-          placeholder="Write reason (e.g. slip disc, frozen shoulder)"
+          placeholder="Write reason (e.g. slip disc, flat foot, ACL)"
           autocomplete="off"
         >
       </div>
     </div>
 
     <div class="section">
-      <span class="label">2. Language</span>
+      <span class="label">3. Language</span>
       <div class="chips" id="langChips"></div>
     </div>
 
@@ -253,11 +258,13 @@
       var globalUsed = {};
       var userEdited = false;
       var state = {
+        ageGroup: 'adult',
         treatmentId: 'back',
         customReason: '',
         language: 'hinglish'
       };
 
+      var ageChipsEl = document.getElementById('ageChips');
       var treatmentChipsEl = document.getElementById('treatmentChips');
       var langChipsEl = document.getElementById('langChips');
       var otherWrapEl = document.getElementById('otherWrap');
@@ -322,6 +329,7 @@
       function generateAndShow() {
         var excluded = mergeMaps(mergeMaps(loadMap(USED_KEY), sessionSeen), globalUsed);
         var result = api.buildReview({
+          ageGroup: state.ageGroup,
           treatmentId: state.treatmentId,
           customReason: state.customReason,
           language: state.language,
@@ -374,6 +382,12 @@
       }
 
       function renderUI() {
+        renderChips(ageChipsEl, api.AGE_GROUPS, state.ageGroup, function (id) {
+          state.ageGroup = id;
+          renderUI();
+          generateAndShow();
+        });
+
         renderChips(treatmentChipsEl, api.TREATMENTS, state.treatmentId, function (id) {
           state.treatmentId = id;
           otherWrapEl.classList.toggle('show', id === 'other');
