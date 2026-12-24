@@ -5,7 +5,7 @@ var review = require('./review.js');
 var qr = require('./qr.js');
 
 // 1. Check presets & languages
-var NEW_REVIEW_URL = 'https://www.google.com/search?q=Partap+physio+care+Gohana#lrd=0x390ded003acdead9:0xe45b41ca3d401837,3,,,,';
+var NEW_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJ2erNOgDtDTkRNxhAPcpBW-Q';
 assert.strictEqual(review.GOOGLE_REVIEW_URL, NEW_REVIEW_URL);
 assert(review.TREATMENTS.some(function (t) { return t.id === 'other'; }), 'Must include Other option');
 
@@ -52,7 +52,7 @@ assert.strictEqual(review.normalizeReview('  Back   Pain  '), 'back pain');
 // 4. QR Matrix invariants
 var matrix = qr.encodeMatrix(review.GOOGLE_REVIEW_URL);
 var size = matrix.length;
-assert.strictEqual(size, 41, 'Expected Version 6 (size 41) for 103-char review URL, got size ' + size);
+assert.strictEqual(size, 37, 'Expected Version 5 (size 37) for 82-char Place ID URL, got size ' + size);
 // Finder centers (3,3), (3, size-4), (size-4, 3) must be 1
 assert.strictEqual(matrix[3][3], 1);
 assert.strictEqual(matrix[3][size - 4], 1);

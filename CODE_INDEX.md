@@ -4,7 +4,7 @@
 
 ### `review.js` (`window.PartapReview` / CommonJS)
 - `CLINIC_NAME`: `'Partap Physio Care'`
-- `GOOGLE_REVIEW_URL`: `'https://www.google.com/search?q=Partap+physio+care+Gohana#lrd=0x390ded003acdead9:0xe45b41ca3d401837,3,,,,'`
+- `GOOGLE_REVIEW_URL`: `'https://search.google.com/local/writereview?placeid=ChIJ2erNOgDtDTkRNxhAPcpBW-Q'`
 - `TREATMENTS`: Array of `{ id, label }` (`back`, `knee`, `sports`, `rehab`, `general`, `other`)
 - `LANGUAGES`: Array of `{ id, label }` (`hinglish`, `hindi`, `english`)
 - `sanitizeReason(raw)`: Strips `<` / `>`, collapses whitespace, trims to 60 characters.
@@ -15,7 +15,13 @@
 - `encodeMatrix(text)`: Encodes UTF-8 strings (up to 106 bytes, Versions 1–6, EC Level M) into a 2D binary QR module matrix using optimal mask selection.
 - `renderSVG(text, quietZone)`: Renders crisp `<svg>` markup for a QR code with configurable quiet zone (default `4`).
 
-## Web Pages
+## Web Pages & API
+
+### `api/reviews.mjs`
+- `GET()`: Reads private Vercel Blob `used-reviews.json` (`useCache: false`) and returns `{ used, persistent }`.
+- `POST(request)`: Normalizes `body.text` via `normalizeReview` from `review.js` and appends to `used-reviews.json` (capped at 1000 entries).
+
+### `index.html`
 
 ### `index.html`
 - Loads `review.js` and drives the patient 2-tap UI (`#treatmentChips`, `#otherWrap`, `#otherInput`, `#langChips`, `#reviewText`, `#shuffleBtn`, `#copyOpenBtn`, `#statusMsg`, `#fallbackWrap`).

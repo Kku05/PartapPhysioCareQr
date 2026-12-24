@@ -250,6 +250,8 @@
       var RECENT_KEY = 'ppc_recent_parts_v1';
       var USED_KEY = 'ppc_used_reviews_v1';
       var sessionSeen = {};
+      var globalUsed = {};
+      var userEdited = false;
       var state = {
         treatmentId: 'back',
         customReason: '',
@@ -318,7 +320,7 @@
       }
 
       function generateAndShow() {
-        var excluded = mergeMaps(loadMap(USED_KEY), sessionSeen);
+        var excluded = mergeMaps(mergeMaps(loadMap(USED_KEY), sessionSeen), globalUsed);
         var result = api.buildReview({
           treatmentId: state.treatmentId,
           customReason: state.customReason,
@@ -327,9 +329,48 @@
           excludeReviews: excluded
         });
         reviewTextEl.value = result.text;
+        userEdited = false;
         sessionSeen[api.normalizeReview(result.text)] = 1;
         saveMapKeys(RECENT_KEY, result.usedParts, 35);
         statusMsgEl.textContent = '';
+      }
+
+      function syncGlobalUsed() {
+        if (typeof fetch !== 'function') return;
+        fetch('/api/reviews')
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) {
+            if (!data || !Array.isArray(data.used)) return;
+            for (var i = 0; i < data.used.length; i++) {
+              var k = api.normalizeReview(data.used[i]);
+              if (k) globalUsed[k] = 1;
+            }
+            var currentNorm = api.normalizeReview(reviewTextEl.value);
+            if (!userEdited && globalUsed[currentNorm]) {
+              generateAndShow();
+            }
+          })
+          .catch(function (err) {
+            console.warn('Global review sync skipped:', err);
+          });
+      }
+
+      function recordUsedGlobally(text) {
+        var payload = JSON.stringify({ text: text });
+        if (typeof fetch === 'function') {
+          fetch('/api/reviews', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload,
+            keepalive: true
+          }).catch(function (err) {
+            console.warn('Global review save skipped:', err);
+          });
+          return;
+        }
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon('/api/reviews', new Blob([payload], { type: 'application/json' }));
+        }
       }
 
       function renderUI() {
@@ -355,6 +396,10 @@
         state.customReason = otherInputEl.value;
         clearTimeout(inputTimer);
         inputTimer = setTimeout(generateAndShow, 180);
+      });
+
+      reviewTextEl.addEventListener('input', function () {
+        userEdited = true;
       });
 
       shuffleBtn.addEventListener('click', generateAndShow);
@@ -396,7 +441,9 @@
 
         var norm = api.normalizeReview(text);
         sessionSeen[norm] = 1;
+        globalUsed[norm] = 1;
         saveMapKeys(USED_KEY, [norm], 400);
+        recordUsedGlobally(text);
 
         copyText(text, function (copied) {
           statusMsgEl.textContent = copied
@@ -406,12 +453,13 @@
 
           setTimeout(function () {
             window.location.href = api.GOOGLE_REVIEW_URL;
-          }, 200);
+          }, 250);
         });
       });
 
       renderUI();
       generateAndShow();
+      syncGlobalUsed();
     })();
   </script>
 </body>
