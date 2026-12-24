@@ -1,0 +1,66 @@
+'use strict';
+
+var assert = require('assert');
+var review = require('./review.js');
+var qr = require('./qr.js');
+
+// 1. Check presets & languages
+assert.strictEqual(review.GOOGLE_REVIEW_URL, 'https://share.google/qqUPj8QqlDsvFeMH6');
+assert(review.TREATMENTS.some(function (t) { return t.id === 'other'; }), 'Must include Other option');
+
+['hinglish', 'hindi', 'english'].forEach(function (lang) {
+  review.TREATMENTS.forEach(function (t) {
+    var out = review.buildReview({
+      treatmentId: t.id,
+      customReason: t.id === 'other' ? 'slip disc' : '',
+      language: lang
+    });
+    assert(out.text.length > 15, 'Review too short for ' + lang + '/' + t.id);
+    assert(!out.text.includes('{reason}'), 'Unreplaced placeholder');
+    assert(!out.text.includes('..'), 'No extra dots allowed');
+    assert(!out.text.includes('—'), 'No em-dashes allowed');
+    assert(!/\s{2,}/.test(out.text), 'No double spaces: ' + out.text);
+    if (t.id === 'other') {
+      assert(out.text.includes('slip disc'), 'Custom reason missing in ' + lang);
+    }
+  });
+});
+
+// 2. Sanitization & blank "Other" fallback
+assert.strictEqual(review.sanitizeReason('  <script>  slip   disc  '), 'script slip disc');
+['hinglish', 'hindi', 'english'].forEach(function (lang) {
+  var out = review.buildReview({ treatmentId: 'other', customReason: '   ', language: lang });
+  assert(!/\s{2,}/.test(out.text), 'Blank customReason created double spaces');
+  assert(!out.text.includes('{reason}'), 'Blank customReason left placeholder');
+});
+
+// 3. Variety check
+var seen = new Set();
+for (var i = 0; i < 30; i++) {
+  seen.add(review.buildReview({ treatmentId: 'back', language: 'hinglish' }).text);
+}
+assert(seen.size >= 10, 'Expected at least 10 unique variants in 30 runs, got ' + seen.size);
+
+// 4. QR Matrix invariants
+var matrix = qr.encodeMatrix(review.GOOGLE_REVIEW_URL);
+var size = matrix.length;
+assert(size === 29 || size === 33, 'Expected Version 3 or 4 for 37-char URL, got size ' + size);
+// Finder centers (3,3), (3, size-4), (size-4, 3) must be 1
+assert.strictEqual(matrix[3][3], 1);
+assert.strictEqual(matrix[3][size - 4], 1);
+assert.strictEqual(matrix[size - 4][3], 1);
+// Dark module at (size - 8, 8)
+assert.strictEqual(matrix[size - 8][8], 1);
+// Timing patterns
+assert.strictEqual(matrix[6][8], 1);
+assert.strictEqual(matrix[6][9], 0);
+assert.strictEqual(matrix[8][6], 1);
+assert.strictEqual(matrix[9][6], 0);
+
+// SVG rendering & edge cases
+var svg = qr.renderSVG('https://partap-physio.vercel.app', 4);
+assert(svg.startsWith('<svg ') && svg.endsWith('</svg>'));
+assert.throws(function () { qr.encodeMatrix(''); });
+assert.throws(function () { qr.encodeMatrix('a'.repeat(120)); });
+
+console.log('All Partap Physio Care QR & review checks passed (' + seen.size + ' unique variants in 30 runs).');

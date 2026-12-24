@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partap Physio Care — Quick Review</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --ink: #172320;
+      --muted: #5b6b66;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-soft: #e6f4f1;
+      --border: #dce5e2;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px 22px;
+      box-shadow: 0 10px 30px rgba(15, 118, 110, 0.08);
+      align-self: flex-start;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+    .sub {
+      margin: 5px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .section {
+      margin-bottom: 16px;
+    }
+    .label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 9px 13px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:active { transform: scale(0.97); }
+    .chip.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .other-wrap {
+      margin-top: 10px;
+      display: none;
+    }
+    .other-wrap.show { display: block; }
+    .other-input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink);
+      outline: none;
+    }
+    .other-input:focus { border-color: var(--teal); }
+    .review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .refresh-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--teal-dark);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .review-box {
+      width: 100%;
+      min-height: 108px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+      font-size: 15.5px;
+      line-height: 1.5;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fbfdfc;
+      resize: vertical;
+      outline: none;
+    }
+    .review-box:focus {
+      border-color: var(--teal);
+      background: #fff;
+    }
+    .cta {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      border-radius: 14px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 16.5px;
+      font-weight: 700;
+      padding: 15px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
+    }
+    .cta:active { background: var(--teal-dark); transform: scale(0.99); }
+    .stars { color: var(--gold); letter-spacing: 1px; }
+    .status {
+      margin-top: 10px;
+      min-height: 20px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--teal-dark);
+    }
+    .fallback-link {
+      display: none;
+      margin-top: 8px;
+      text-align: center;
+      font-size: 14px;
+    }
+    .fallback-link.show { display: block; }
+    .fallback-link a {
+      color: var(--teal);
+      font-weight: 700;
+    }
+    .steps-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="header">
+      <span class="badge">5-Second Review</span>
+      <h1>Partap Physio Care</h1>
+      <p class="sub">Tap reason, copy text, paste on Google</p>
+    </div>
+
+    <div class="section">
+      <span class="label">1. Reason of visit</span>
+      <div class="chips" id="treatmentChips"></div>
+      <div class="other-wrap" id="otherWrap">
+        <input
+          id="otherInput"
+          class="other-input"
+          type="text"
+          maxlength="60"
+          placeholder="Write reason (e.g. slip disc, frozen shoulder)"
+          autocomplete="off"
+        >
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="label">2. Language</span>
+      <div class="chips" id="langChips"></div>
+    </div>
+
+    <div class="section">
+      <div class="review-head">
+        <span class="label" style="margin:0">Your review</span>
+        <button type="button" class="refresh-btn" id="shuffleBtn">New</button>
+      </div>
+      <textarea id="reviewText" class="review-box" rows="4" aria-label="Generated review"></textarea>
+
+      <button type="button" class="cta" id="copyOpenBtn">
+        <span>Copy &amp; Open Google</span>
+        <span class="stars">★★★★★</span>
+      </button>
+
+      <div class="status" id="statusMsg" role="status" aria-live="polite"></div>
+      <div class="fallback-link" id="fallbackWrap">
+        <a id="directGoogleLink" href="https://share.google/qqUPj8QqlDsvFeMH6" target="_blank" rel="noopener noreferrer">Open Google Review Page</a>
+      </div>
+    </div>
+
+    <div class="steps-note">
+      Google khulne par 5 stars tap karein, text box me Paste karein aur Post daba dein
+    </div>
+  </main>
+
+  <script src="review.js"></script>
+  <script>
+    (function () {
+      var api = window.PartapReview;
+      var RECENT_KEY = 'ppc_recent_parts_v1';
+      var state = {
+        treatmentId: 'back',
+        customReason: '',
+        language: 'hinglish'
+      };
+
+      var treatmentChipsEl = document.getElementById('treatmentChips');
+      var langChipsEl = document.getElementById('langChips');
+      var otherWrapEl = document.getElementById('otherWrap');
+      var otherInputEl = document.getElementById('otherInput');
+      var reviewTextEl = document.getElementById('reviewText');
+      var shuffleBtn = document.getElementById('shuffleBtn');
+      var copyOpenBtn = document.getElementById('copyOpenBtn');
+      var statusMsgEl = document.getElementById('statusMsg');
+      var fallbackWrapEl = document.getElementById('fallbackWrap');
+      var directLinkEl = document.getElementById('directGoogleLink');
+      directLinkEl.href = api.GOOGLE_REVIEW_URL;
+
+      function loadRecent() {
+        try {
+          var raw = localStorage.getItem(RECENT_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveRecent(usedParts) {
+        try {
+          var map = loadRecent();
+          var keys = Object.keys(map);
+          if (keys.length > 35) map = {};
+          for (var i = 0; i < usedParts.length; i++) {
+            map[usedParts[i]] = 1;
+          }
+          localStorage.setItem(RECENT_KEY, JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function renderChips(container, items, activeId, onPick) {
+        container.innerHTML = '';
+        for (var i = 0; i < items.length; i++) {
+          (function (item) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'chip' + (item.id === activeId ? ' active' : '');
+            btn.textContent = item.label;
+            btn.addEventListener('click', function () {
+              onPick(item.id);
+            });
+            container.appendChild(btn);
+          })(items[i]);
+        }
+      }
+
+      function generateAndShow() {
+        var result = api.buildReview({
+          treatmentId: state.treatmentId,
+          customReason: state.customReason,
+          language: state.language,
+          recent: loadRecent()
+        });
+        reviewTextEl.value = result.text;
+        saveRecent(result.usedParts);
+        statusMsgEl.textContent = '';
+      }
+
+      function renderUI() {
+        renderChips(treatmentChipsEl, api.TREATMENTS, state.treatmentId, function (id) {
+          state.treatmentId = id;
+          otherWrapEl.classList.toggle('show', id === 'other');
+          renderUI();
+          if (id === 'other') {
+            otherInputEl.focus();
+          }
+          generateAndShow();
+        });
+
+        renderChips(langChipsEl, api.LANGUAGES, state.language, function (id) {
+          state.language = id;
+          renderUI();
+          generateAndShow();
+        });
+      }
+
+      var inputTimer = null;
+      otherInputEl.addEventListener('input', function () {
+        state.customReason = otherInputEl.value;
+        clearTimeout(inputTimer);
+        inputTimer = setTimeout(generateAndShow, 180);
+      });
+
+      shuffleBtn.addEventListener('click', generateAndShow);
+
+      function fallbackCopy(text) {
+        var temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.top = '-9999px';
+        document.body.appendChild(temp);
+        temp.focus();
+        temp.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(temp);
+        return ok;
+      }
+
+      function copyText(text, done) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            done(true);
+          }, function () {
+            done(fallbackCopy(text));
+          });
+          return;
+        }
+        done(fallbackCopy(text));
+      }
+
+      copyOpenBtn.addEventListener('click', function () {
+        var text = (reviewTextEl.value || '').trim();
+        if (!text) return;
+
+        copyText(text, function (copied) {
+          statusMsgEl.textContent = copied
+            ? 'Copied! Opening Google — tap 5 stars & Paste'
+            : 'Opening Google — please copy the text above';
+          fallbackWrapEl.classList.add('show');
+
+          setTimeout(function () {
+            window.location.href = api.GOOGLE_REVIEW_URL;
+          }, 200);
+        });
+      });
+
+      renderUI();
+      generateAndShow();
+    })();
+  </script>
+</body>
+</html>

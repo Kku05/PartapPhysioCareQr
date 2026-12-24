@@ -1,0 +1,29 @@
+# Master Code Index (`CODE_INDEX.md`)
+
+## Modules & Exports
+
+### `review.js` (`window.PartapReview` / CommonJS)
+- `CLINIC_NAME`: `'Partap Physio Care'`
+- `GOOGLE_REVIEW_URL`: `'https://share.google/qqUPj8QqlDsvFeMH6'`
+- `TREATMENTS`: Array of `{ id, label }` (`back`, `knee`, `sports`, `rehab`, `general`, `other`)
+- `LANGUAGES`: Array of `{ id, label }` (`hinglish`, `hindi`, `english`)
+- `sanitizeReason(raw)`: Strips `<` / `>`, collapses whitespace, trims to 60 characters.
+- `buildReview(options)`: Generates `{ text, language, treatmentId, usedParts }` using `treatmentId`, `customReason`, `language`, and `recent` anti-repeat map.
+
+### `qr.js` (`window.PartapQR` / CommonJS)
+- `encodeMatrix(text)`: Encodes UTF-8 strings (up to 106 bytes, Versions 1–6, EC Level M) into a 2D binary QR module matrix using optimal mask selection.
+- `renderSVG(text, quietZone)`: Renders crisp `<svg>` markup for a QR code with configurable quiet zone (default `4`).
+
+## Web Pages
+
+### `index.html`
+- Loads `review.js` and drives the patient 2-tap UI (`#treatmentChips`, `#otherWrap`, `#otherInput`, `#langChips`, `#reviewText`, `#shuffleBtn`, `#copyOpenBtn`, `#statusMsg`, `#fallbackWrap`).
+- Handles clipboard copy (`navigator.clipboard.writeText` with `execCommand('copy')` fallback) and opens `GOOGLE_REVIEW_URL`.
+
+### `standee.html`
+- Loads `qr.js` and drives the printable clinic QR standee (`#urlInput`, `#qrBox`, `#printBtn`, `#downloadBtn`).
+
+## Verification
+
+### `test.js`
+- Runnable via `node test.js`; validates all languages/treatments, `Other` custom reason injection and blank fallback, sanitization, anti-repeat variety, and QR matrix/SVG invariants.

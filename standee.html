@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partap Physio Care — Printable QR Standee</title>
+  <style>
+    :root {
+      --bg: #eef2f1;
+      --ink: #172320;
+      --muted: #556661;
+      --teal: #0f766e;
+      --teal-soft: #e6f4f1;
+      --border: #d5e0dd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .controls {
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .controls label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .url-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .hint {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-secondary { background: var(--teal-soft); color: var(--teal); }
+    .err {
+      margin-top: 8px;
+      color: #b91c1c;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .standee {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border: 2px solid var(--teal);
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(15, 118, 110, 0.12);
+    }
+    .standee-tag {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .standee h1 {
+      margin: 0;
+      font-size: 26px;
+      color: var(--ink);
+    }
+    .standee .stars {
+      margin: 8px 0 16px;
+      font-size: 22px;
+      color: #f59e0b;
+      letter-spacing: 3px;
+    }
+    .qr-frame {
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 16px;
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      background: #fff;
+    }
+    .qr-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .standee-steps {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .standee-sub {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .controls { display: none; }
+      .standee { box-shadow: none; margin: 20px auto; }
+    }
+  </style>
+</head>
+<body>
+  <section class="controls">
+    <label for="urlInput">Deployed Review Page URL (QR points here)</label>
+    <input id="urlInput" class="url-input" type="url" placeholder="https://your-clinic-site.vercel.app">
+    <p class="hint">Deploy this folder to Vercel / Netlify / GitHub Pages, paste that live link above, then print or download the QR standee.</p>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="printBtn">Print Standee</button>
+      <button type="button" class="btn btn-secondary" id="downloadBtn">Download QR SVG</button>
+    </div>
+    <div class="err" id="errBox"></div>
+  </section>
+
+  <section class="standee" aria-label="Printable clinic QR standee">
+    <span class="standee-tag">5-Second Google Review</span>
+    <h1>Partap Physio Care</h1>
+    <div class="stars">★★★★★</div>
+    <div class="qr-frame" id="qrBox"></div>
+    <p class="standee-steps">1. Scan QR &nbsp;·&nbsp; 2. Tap Reason &nbsp;·&nbsp; 3. Copy &amp; Paste</p>
+    <p class="standee-sub">Apna review share karne ke liye shukriya</p>
+  </section>
+
+  <script src="qr.js"></script>
+  <script>
+    (function () {
+      var urlInput = document.getElementById('urlInput');
+      var qrBox = document.getElementById('qrBox');
+      var errBox = document.getElementById('errBox');
+      var printBtn = document.getElementById('printBtn');
+      var downloadBtn = document.getElementById('downloadBtn');
+
+      var defaultUrl = window.location.protocol.indexOf('http') === 0
+        ? window.location.href.replace(/standee\.html.*$/i, '')
+        : 'https://partap-physio-review.vercel.app';
+      urlInput.value = defaultUrl;
+
+      var latestSvg = '';
+      function updateQR() {
+        errBox.textContent = '';
+        var target = (urlInput.value || '').trim();
+        if (!target) {
+          qrBox.innerHTML = '';
+          errBox.textContent = 'Enter a URL to generate the QR code.';
+          return;
+        }
+        try {
+          latestSvg = window.PartapQR.renderSVG(target, 4);
+          qrBox.innerHTML = latestSvg;
+        } catch (e) {
+          qrBox.innerHTML = '';
+          errBox.textContent = e.message;
+        }
+      }
+
+      urlInput.addEventListener('input', updateQR);
+      printBtn.addEventListener('click', function () { window.print(); });
+      downloadBtn.addEventListener('click', function () {
+        if (!latestSvg) return;
+        var blob = new Blob([latestSvg], { type: 'image/svg+xml' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'partap-physio-care-qr.svg';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      updateQR();
+    })();
+  </script>
+</body>
+</html>
