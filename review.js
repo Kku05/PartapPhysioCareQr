@@ -34,7 +34,7 @@
             'meri choti bachi ke neck aur back me stiffness thi yaha treatment liya',
             'bachhe ko girne ke baad kamar me dard ho rha tha partap physio care aaye the',
             'mere bete ke back me muscle spasm ho gya tha yaha physio karwai',
-            'chhore ke kamar me khelte time chot lag gyi thi ghni dikkat thi ab theek h'
+            'bachhe ke khelte time kamar me chot lag gyi thi ab bilkul theek h'
           ],
           knee: [
             'meri choti bachi ko flat foot ki problem thi yaha dikhaya',
@@ -42,7 +42,7 @@
             'bachhe ke pair me ankle moch aa gyi thi partap physio care gye the',
             'khelte time pair fisal gya tha bachhe ke ghutne aur ankle me dard tha',
             'bachhe ke toe aur foot alignment ke liye yaha sessions liye',
-            'chhori ke gutne me dard tha khelte time pair mud gya tha yaha dikhaya'
+            'meri choti bachi ke gode me dard tha pair mud gya tha yaha dikhaya'
           ],
           sports: [
             'mera beta cricket aur badminton khelta h ball lag gyi thi yaha dikhaya',
@@ -81,10 +81,11 @@
             'tail bone me problem aur scoliosis ki wajah se baithna mushkil tha',
             'subah achanak utha toh kamar me tez dard aur muscle spasm ho gya tha',
             'pair fisal gya tha kamar aur neck me kafi dard tha yaha physio karwai',
-            'khet aur ghar ka vajan uthate time kamar me ghna jhatka aa gya tha yaha dikha ke ok h'
+            'vajan uthate time kamar me jhatka aa gya tha yaha dikha ke ab ok h'
           ],
           knee: [
             'ghutne ke andar dard tha aur ACL rehab ke liye partap physio care aaya',
+            'gode me bahut dard rehta tha yaha ke treatment se kafi aaram mila',
             'PCL tut gya tha aur meniscus fat gya tha uska rehab yaha karwaya',
             'tennis elbow aur golfer elbow ki wajah se hath me bahut dard tha',
             'ankle me moch aa gyi thi aur cartilage ghis gya tha yaha sessions liye',
@@ -114,7 +115,7 @@
             'kisi ne maar diya ya dhakka lagne se chot lag gyi thi yaha ilaj karwaya',
             'wrist aur joint dard ke liye partap physio care me sessions liye',
             'weakness aur muscle pain se rahat ke liye yaha physiotherapy karwai',
-            'ghne dino se haath pair me dard aur jakdan thi yaha sahi ilaj mil gya'
+            'kafi dino se haath pair me dard aur jakdan thi yaha sahi ilaj mil gya'
           ],
           otherFallback: 'physiotherapy',
           otherTemplates: [
@@ -135,7 +136,7 @@
           knee: [
             'mummy ji ka TKR post op rehab partap physio care me karwaya',
             'papa ke THR post op rehab ke liye yaha regular sessions liye',
-            'ghutne ke andar dard aur cartilage ghisne ki problem thi yaha bahut aaram mila',
+            'gode ke andar dard aur cartilage ghisne ki problem thi yaha bahut aaram mila',
             'pair fisal gya tha ghutne aur ankle me dard ho gya tha yaha dikhaya',
             'shoulder joint stiffness aur wrist dard ke liye mummy ko yaha laye the'
           ],
@@ -180,8 +181,8 @@
         'dard aur sunapan ab lagbhag khatam ho gya h',
         'kafi time se dikkat thi ab bahut sahi lag rha h',
         'regular exercise aur therapy se full recovery ho gyi',
-        'ghna aaram mil gya ib koi dikt na rhi',
-        'ek number farak pda h ab bilkul sahi h'
+        'kafi aaram mil gya ab koi dikkat nhi h',
+        'bahut farak pda h ab bilkul sahi h'
       ],
       behaviours: [
         'dr saab ka nature bahut badiya h',
@@ -196,8 +197,8 @@
         'fees b sahi h aur treatment b genuine h',
         'bachhe ho ya buzurg sabko bahut pyar aur patience se handle karte h',
         'dr saab ka behaviour dekh ke aadha dard waise hi kam ho jata h',
-        'maare gohana me dr saab jaisa koi nhi bdiya bnde h',
-        'ram ram ji dr saab ghne ache se ilaj karte h'
+        'gohana me dr saab bahut ache se treat karte h',
+        'dr saab bahut pyar aur dhyan se ilaj karte h'
       ],
       endings: [
         'best physio clinic in gohana',
@@ -210,8 +211,8 @@
         'dil se shukriya puri team ka',
         'definitely recommend karunga',
         'best care aur sahi guidance milti h',
-        'maare gohana me ek number clinic h',
-        'sahi time pe dikha diya bdiya rha'
+        'gohana me bahut badiya physio clinic h',
+        'sahi time pe yaha dikha diya kafi farak pda'
       ]
     },
     hindi: {
@@ -302,7 +303,7 @@
           knee: [
             'माताजी का टीकेआर घुटने के ऑपरेशन के बाद का रिहैब यहां करवाया',
             'पिताजी के टीएचआर हिप रिप्लेसमेंट के बाद फिजियोथेरेपी यहीं चल रही है',
-            'घुटनों के अंदर दर्द और कार्टिलेज घिसने की समस्या में बहुत राहत मिली',
+            'गोडे के अंदर दर्द और कार्टिलेज घिसने की समस्या में बहुत आराम मिला',
             'पैर फिसलने से माताजी के घुटने और एंकल में सूजन व दर्द आ गया था'
           ],
           sports: [
