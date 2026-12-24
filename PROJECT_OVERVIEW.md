@@ -7,9 +7,8 @@ A zero-dependency static web app for **Partap Physio Care** that helps patients 
 1. Patient scans the clinic QR standee (`standee.html` generates the printable QR pointing to the hosted `index.html`).
 2. **Tap 1 — Patient Group:** `Child`, `Adult` (default), or `Old / Senior`.
 3. **Tap 2 — Reason of Visit:** Choose a preset physiotherapy category (`Back / Neck Pain`, `Knee / Joint Pain`, `Sports Injury`, `Paralysis / Rehab`, `General Physio`) or tap **Other** to type a custom reason.
-4. **Tap 3 — Language:** `Hinglish` (default), `हिन्दी`, or `English`.
-5. **Review Preview:** Immediately displays a natural, non-repetitive Haryana-style review tailored to age and condition (editable, with a `New` shuffle button, session tracking, `localStorage` memory, and global Vercel Blob sync via `/api/reviews` so already-used/posted reviews are not shown again).
-6. **Copy & Open Google:** Copies the review text (Clipboard API with `execCommand` fallback for restricted QR scanner WebViews), saves it globally via `POST /api/reviews` + locally, and redirects directly to `https://search.google.com/local/writereview?placeid=ChIJ2erNOgDtDTkRNxhAPcpBW-Q`.
+4. **Review Preview:** Automatically picks language (mostly Hinglish/Haryanvi ~72%, mixed with Hindi & English) with occasional natural human SMS shorthand/typos, tailored to age and condition (editable, with a `New` shuffle button, session tracking, `localStorage` memory, and global Vercel Blob sync via `/api/reviews`).
+5. **Copy & Open Google:** Copies the review text (Clipboard API with `execCommand` fallback for restricted QR scanner WebViews), saves it globally via `POST /api/reviews` + locally, and redirects directly to `https://search.google.com/local/writereview?placeid=ChIJ2erNOgDtDTkRNxhAPcpBW-Q`.
 
 ## Architecture & Files
 - `index.html` — Mobile-first patient review helper UI + `/api/reviews` sync.

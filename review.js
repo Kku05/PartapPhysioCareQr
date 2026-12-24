@@ -25,12 +25,6 @@
     { id: 'other', label: 'Other' }
   ];
 
-  var LANGUAGES = [
-    { id: 'hinglish', label: 'Hinglish' },
-    { id: 'hindi', label: 'हिन्दी' },
-    { id: 'english', label: 'English' }
-  ];
-
   var DATA = {
     hinglish: {
       visits: {
@@ -39,14 +33,16 @@
             'mere bete ko posture aur scoliosis ki dikkat thi yaha dikhaya',
             'meri choti bachi ke neck aur back me stiffness thi yaha treatment liya',
             'bachhe ko girne ke baad kamar me dard ho rha tha partap physio care aaye the',
-            'mere bete ke back me muscle spasm ho gya tha yaha physio karwai'
+            'mere bete ke back me muscle spasm ho gya tha yaha physio karwai',
+            'chhore ke kamar me khelte time chot lag gyi thi ghni dikkat thi ab theek h'
           ],
           knee: [
             'meri choti bachi ko flat foot ki problem thi yaha dikhaya',
             'mere bete ka club foot ka treatment yaha chal rha h',
             'bachhe ke pair me ankle moch aa gyi thi partap physio care gye the',
             'khelte time pair fisal gya tha bachhe ke ghutne aur ankle me dard tha',
-            'bachhe ke toe aur foot alignment ke liye yaha sessions liye'
+            'bachhe ke toe aur foot alignment ke liye yaha sessions liye',
+            'chhori ke gutne me dard tha khelte time pair mud gya tha yaha dikhaya'
           ],
           sports: [
             'mera beta cricket aur badminton khelta h ball lag gyi thi yaha dikhaya',
@@ -84,7 +80,8 @@
             'cervical ka dard aur hath me sunapan jhanjhanahat rehti thi yaha treatment liya',
             'tail bone me problem aur scoliosis ki wajah se baithna mushkil tha',
             'subah achanak utha toh kamar me tez dard aur muscle spasm ho gya tha',
-            'pair fisal gya tha kamar aur neck me kafi dard tha yaha physio karwai'
+            'pair fisal gya tha kamar aur neck me kafi dard tha yaha physio karwai',
+            'khet aur ghar ka vajan uthate time kamar me ghna jhatka aa gya tha yaha dikha ke ok h'
           ],
           knee: [
             'ghutne ke andar dard tha aur ACL rehab ke liye partap physio care aaya',
@@ -116,7 +113,8 @@
             'body me stiffness aur maspesi weak hone ki wajah se yaha dikhaya',
             'kisi ne maar diya ya dhakka lagne se chot lag gyi thi yaha ilaj karwaya',
             'wrist aur joint dard ke liye partap physio care me sessions liye',
-            'weakness aur muscle pain se rahat ke liye yaha physiotherapy karwai'
+            'weakness aur muscle pain se rahat ke liye yaha physiotherapy karwai',
+            'ghne dino se haath pair me dard aur jakdan thi yaha sahi ilaj mil gya'
           ],
           otherFallback: 'physiotherapy',
           otherTemplates: [
@@ -181,7 +179,9 @@
         'ab bina kisi pareshani ke normal kaam ho jate h',
         'dard aur sunapan ab lagbhag khatam ho gya h',
         'kafi time se dikkat thi ab bahut sahi lag rha h',
-        'regular exercise aur therapy se full recovery ho gyi'
+        'regular exercise aur therapy se full recovery ho gyi',
+        'ghna aaram mil gya ib koi dikt na rhi',
+        'ek number farak pda h ab bilkul sahi h'
       ],
       behaviours: [
         'dr saab ka nature bahut badiya h',
@@ -195,7 +195,9 @@
         'faltu ki machine nhi lagate jo jaruri hota h wahi karate h',
         'fees b sahi h aur treatment b genuine h',
         'bachhe ho ya buzurg sabko bahut pyar aur patience se handle karte h',
-        'dr saab ka behaviour dekh ke aadha dard waise hi kam ho jata h'
+        'dr saab ka behaviour dekh ke aadha dard waise hi kam ho jata h',
+        'maare gohana me dr saab jaisa koi nhi bdiya bnde h',
+        'ram ram ji dr saab ghne ache se ilaj karte h'
       ],
       endings: [
         'best physio clinic in gohana',
@@ -204,10 +206,12 @@
         'ek bar jarur dikhaye',
         'bahut acha experience rha',
         'thank you partap physio care',
-        'gohana me physiotherapy ke liye best jagah h',
+        'gohana me physiotherapy ke liye best clinic h',
         'dil se shukriya puri team ka',
         'definitely recommend karunga',
-        'best care aur sahi guidance milti h'
+        'best care aur sahi guidance milti h',
+        'maare gohana me ek number clinic h',
+        'sahi time pe dikha diya bdiya rha'
       ]
     },
     hindi: {
@@ -554,8 +558,56 @@
     return pickDifferent(list, recentSet);
   }
 
+  var CASUAL_TYPOS = {
+    bahut: ['bht', 'bhot', 'bhut'],
+    badiya: ['bdiya', 'bdia', 'badia'],
+    dikkat: ['dikkt', 'dikt'],
+    farak: ['frk', 'fark'],
+    aram: ['aarm', 'arm'],
+    aaram: ['arm', 'aarm'],
+    kafi: ['kfi', 'kaafi'],
+    nhi: ['ni', 'nh'],
+    kamar: ['kmar', 'kmr'],
+    ghutne: ['gutne', 'ghutno'],
+    me: ['m'],
+    ke: ['k'],
+    hai: ['h'],
+    tha: ['th'],
+    physiotherapy: ['physio', 'physiotharapy'],
+    treatment: ['treatmnt', 'treament'],
+    problem: ['problm', 'prblm'],
+    shoulder: ['sholder'],
+    behaviour: ['behavour', 'behavior'],
+    clinic: ['clinik'],
+    exercise: ['exersize', 'exrcise'],
+    recovery: ['recovry'],
+    balance: ['balnce'],
+    stiffness: ['stifness'],
+    doctor: ['dr', 'doctr']
+  };
+
+  function humanizeText(text, lang, protectedWord) {
+    if (lang === 'hindi' || Math.random() > 0.42) return text;
+    var safe = protectedWord ? protectedWord.toLowerCase() : '';
+    return text.replace(/\b[a-zA-Z]+\b/g, function (word) {
+      var low = word.toLowerCase();
+      if (safe && safe.indexOf(low) !== -1) return word;
+      var variants = CASUAL_TYPOS[low];
+      if (!variants || Math.random() > 0.35) return word;
+      return variants[Math.floor(Math.random() * variants.length)];
+    });
+  }
+
+  function pickLanguage(requested) {
+    if (requested && DATA[requested]) return requested;
+    var r = Math.random();
+    if (r < 0.72) return 'hinglish';
+    if (r < 0.86) return 'hindi';
+    return 'english';
+  }
+
   function mentionsClinicOrDoctor(text) {
-    return /partap|dr\s*saab|doctor|clinic|प्रताप|डॉक्टर|क्लिनिक/i.test(text);
+    return /partap|dr\s*saab|dr\b|doctr|doctor|clinic|clinik|प्रताप|डॉक्टर|क्लिनिक/i.test(text);
   }
 
   function assembleSentence(pack, visit, result, behaviour, ending) {
@@ -580,12 +632,13 @@
 
   function buildReview(options) {
     var opts = options || {};
-    var lang = DATA[opts.language] ? opts.language : 'hinglish';
+    var lang = pickLanguage(opts.language);
     var ageGroup = DATA[lang].visits[opts.ageGroup] ? opts.ageGroup : 'adult';
     var treatmentId = opts.treatmentId || 'general';
     var recent = opts.recent || {};
     var excludeSet = toExcludeSet(opts.excludeReviews);
     var pack = DATA[lang];
+    var cleanCustom = treatmentId === 'other' ? sanitizeReason(opts.customReason) : '';
 
     var chosen = null;
     for (var attempt = 0; attempt < 40; attempt++) {
@@ -594,7 +647,7 @@
       var behaviour = pickDifferent(pack.behaviours, recent);
       var ending = Math.random() < 0.5 ? pickDifferent(pack.endings, recent) : '';
 
-      var text = assembleSentence(pack, visit, result, behaviour, ending);
+      var text = humanizeText(assembleSentence(pack, visit, result, behaviour, ending), lang, cleanCustom);
       chosen = {
         text: text,
         language: lang,
@@ -615,7 +668,6 @@
     GOOGLE_REVIEW_URL: GOOGLE_REVIEW_URL,
     AGE_GROUPS: AGE_GROUPS,
     TREATMENTS: TREATMENTS,
-    LANGUAGES: LANGUAGES,
     sanitizeReason: sanitizeReason,
     normalizeReview: normalizeReview,
     buildReview: buildReview

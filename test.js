@@ -10,6 +10,7 @@ assert.strictEqual(review.GOOGLE_REVIEW_URL, NEW_REVIEW_URL);
 assert(review.TREATMENTS.some(function (t) { return t.id === 'other'; }), 'Must include Other option');
 assert.strictEqual(review.AGE_GROUPS.length, 3, 'Must include child, adult, old age groups');
 
+assert.strictEqual(review.LANGUAGES, undefined, 'Language picker export should be removed');
 ['hinglish', 'hindi', 'english'].forEach(function (lang) {
   review.AGE_GROUPS.forEach(function (age) {
     review.TREATMENTS.forEach(function (t) {
@@ -24,13 +25,21 @@ assert.strictEqual(review.AGE_GROUPS.length, 3, 'Must include child, adult, old 
       assert(!out.text.includes('..'), 'No extra dots allowed');
       assert(!out.text.includes('—'), 'No em-dashes allowed');
       assert(!/\s{2,}/.test(out.text), 'No double spaces: ' + out.text);
-      assert(/partap|dr\s*saab|doctor|clinic|प्रताप|डॉक्टर|क्लिनिक/i.test(out.text), 'Missing clinic/doctor reference: ' + out.text);
+      assert(/partap|dr\s*saab|dr\b|doctr|doctor|clinic|clinik|प्रताप|डॉक्टर|क्लिनिक/i.test(out.text), 'Missing clinic/doctor reference: ' + out.text);
       if (t.id === 'other') {
         assert(out.text.includes('slip disc'), 'Custom reason missing in ' + lang);
       }
     });
   });
 });
+
+// Weighted random language distribution check (mostly Hinglish/Haryanvi)
+var counts = { hinglish: 0, hindi: 0, english: 0 };
+for (var r = 0; r < 100; r++) {
+  var randOut = review.buildReview({ ageGroup: 'adult', treatmentId: 'back' });
+  counts[randOut.language]++;
+}
+assert(counts.hinglish >= 50, 'Expected mostly hinglish/haryanvi, got ' + JSON.stringify(counts));
 
 // 2. Sanitization & blank "Other" fallback
 assert.strictEqual(review.sanitizeReason('  <script>  slip   disc  '), 'script slip disc');

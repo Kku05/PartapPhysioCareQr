@@ -221,11 +221,6 @@
     </div>
 
     <div class="section">
-      <span class="label">3. Language</span>
-      <div class="chips" id="langChips"></div>
-    </div>
-
-    <div class="section">
       <div class="review-head">
         <span class="label" style="margin:0">Your review</span>
         <button type="button" class="refresh-btn" id="shuffleBtn">New</button>
@@ -260,13 +255,11 @@
       var state = {
         ageGroup: 'adult',
         treatmentId: 'back',
-        customReason: '',
-        language: 'hinglish'
+        customReason: ''
       };
 
       var ageChipsEl = document.getElementById('ageChips');
       var treatmentChipsEl = document.getElementById('treatmentChips');
-      var langChipsEl = document.getElementById('langChips');
       var otherWrapEl = document.getElementById('otherWrap');
       var otherInputEl = document.getElementById('otherInput');
       var reviewTextEl = document.getElementById('reviewText');
@@ -332,7 +325,6 @@
           ageGroup: state.ageGroup,
           treatmentId: state.treatmentId,
           customReason: state.customReason,
-          language: state.language,
           recent: loadMap(RECENT_KEY),
           excludeReviews: excluded
         });
@@ -395,12 +387,6 @@
           if (id === 'other') {
             otherInputEl.focus();
           }
-          generateAndShow();
-        });
-
-        renderChips(langChipsEl, api.LANGUAGES, state.language, function (id) {
-          state.language = id;
-          renderUI();
           generateAndShow();
         });
       }
