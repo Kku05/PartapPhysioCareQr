@@ -85,6 +85,7 @@
       endings: [
         'best physio clinic',
         'thank you dr saab',
+        'gohana me sabse badiya physio clinic h',
         'area me sabse badiya clinic h',
         'ek bar jarur dikhaye',
         'bahut acha experience rha'
@@ -146,6 +147,7 @@
       ],
       endings: [
         'बहुत अच्छा अनुभव रहा',
+        'गोहाना में सबसे अच्छा क्लिनिक है',
         'आसपास सबसे अच्छा क्लिनिक है',
         'धन्यवाद डॉक्टर साहब',
         'एक बार जरूर दिखाएं'
@@ -206,6 +208,7 @@
         'doctor explains everything clearly without rushing'
       ],
       endings: [
+        'best physiotherapy clinic in gohana',
         'best physiotherapy clinic nearby',
         'really happy with the care',
         'thank you Partap Physio Care',
@@ -217,6 +220,29 @@
   function sanitizeReason(raw) {
     if (typeof raw !== 'string') return '';
     return raw.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  }
+
+  function normalizeReview(text) {
+    return String(text || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
+  function toExcludeSet(input) {
+    var set = {};
+    if (!input) return set;
+    if (Array.isArray(input)) {
+      for (var i = 0; i < input.length; i++) {
+        var norm = normalizeReview(input[i]);
+        if (norm) set[norm] = 1;
+      }
+      return set;
+    }
+    for (var k in input) {
+      if (Object.prototype.hasOwnProperty.call(input, k) && input[k]) {
+        var normKey = normalizeReview(k);
+        if (normKey) set[normKey] = 1;
+      }
+    }
+    return set;
   }
 
   function pickDifferent(list, recentSet) {
@@ -243,34 +269,42 @@
     var lang = DATA[opts.language] ? opts.language : 'hinglish';
     var treatmentId = opts.treatmentId || 'general';
     var recent = opts.recent || {};
+    var excludeSet = toExcludeSet(opts.excludeReviews);
     var pack = DATA[lang];
 
-    var visit = buildVisitLine(pack, treatmentId, opts.customReason, recent);
-    var result = pickDifferent(pack.results, recent);
-    var behaviour = pickDifferent(pack.behaviours, recent);
-    var includeEnding = Math.random() < 0.55;
-    var ending = includeEnding ? pickDifferent(pack.endings, recent) : '';
+    var chosen = null;
+    for (var attempt = 0; attempt < 30; attempt++) {
+      var visit = buildVisitLine(pack, treatmentId, opts.customReason, recent);
+      var result = pickDifferent(pack.results, recent);
+      var behaviour = pickDifferent(pack.behaviours, recent);
+      var includeEnding = Math.random() < 0.55;
+      var ending = includeEnding ? pickDifferent(pack.endings, recent) : '';
 
-    var roll = Math.random();
-    var parts;
-    if (roll < 0.45) {
-      parts = [visit, result, behaviour];
-    } else if (roll < 0.8) {
-      parts = [visit, behaviour, result];
-    } else {
-      parts = [visit, result];
+      var roll = Math.random();
+      var parts;
+      if (roll < 0.45) {
+        parts = [visit, result, behaviour];
+      } else if (roll < 0.8) {
+        parts = [visit, behaviour, result];
+      } else {
+        parts = [visit, result];
+      }
+      if (ending) parts.push(ending);
+
+      var separator = Math.random() < 0.35 ? ', ' : ' ';
+      var text = parts.join(separator).replace(/\s+/g, ' ').trim();
+      chosen = {
+        text: text,
+        language: lang,
+        treatmentId: treatmentId,
+        usedParts: [visit, result, behaviour, ending].filter(Boolean)
+      };
+
+      if (!excludeSet[normalizeReview(text)]) {
+        return chosen;
+      }
     }
-    if (ending) parts.push(ending);
-
-    var separator = Math.random() < 0.35 ? ', ' : ' ';
-    var text = parts.join(separator).replace(/\s+/g, ' ').trim();
-
-    return {
-      text: text,
-      language: lang,
-      treatmentId: treatmentId,
-      usedParts: [visit, result, behaviour, ending].filter(Boolean)
-    };
+    return chosen;
   }
 
   return {
@@ -279,6 +313,7 @@
     TREATMENTS: TREATMENTS,
     LANGUAGES: LANGUAGES,
     sanitizeReason: sanitizeReason,
+    normalizeReview: normalizeReview,
     buildReview: buildReview
   };
 }));

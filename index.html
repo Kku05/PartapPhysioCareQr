@@ -248,6 +248,8 @@
     (function () {
       var api = window.PartapReview;
       var RECENT_KEY = 'ppc_recent_parts_v1';
+      var USED_KEY = 'ppc_used_reviews_v1';
+      var sessionSeen = {};
       var state = {
         treatmentId: 'back',
         customReason: '',
@@ -266,25 +268,37 @@
       var directLinkEl = document.getElementById('directGoogleLink');
       directLinkEl.href = api.GOOGLE_REVIEW_URL;
 
-      function loadRecent() {
+      function loadMap(key) {
         try {
-          var raw = localStorage.getItem(RECENT_KEY);
+          var raw = localStorage.getItem(key);
           return raw ? JSON.parse(raw) : {};
         } catch (e) {
           return {};
         }
       }
 
-      function saveRecent(usedParts) {
+      function saveMapKeys(key, items, maxLimit) {
         try {
-          var map = loadRecent();
+          var map = loadMap(key);
           var keys = Object.keys(map);
-          if (keys.length > 35) map = {};
-          for (var i = 0; i < usedParts.length; i++) {
-            map[usedParts[i]] = 1;
+          if (keys.length >= maxLimit) {
+            var trimCount = keys.length - maxLimit + items.length;
+            for (var k = 0; k < trimCount && k < keys.length; k++) {
+              delete map[keys[k]];
+            }
           }
-          localStorage.setItem(RECENT_KEY, JSON.stringify(map));
+          for (var i = 0; i < items.length; i++) {
+            if (items[i]) map[items[i]] = 1;
+          }
+          localStorage.setItem(key, JSON.stringify(map));
         } catch (e) {}
+      }
+
+      function mergeMaps(a, b) {
+        var out = {};
+        for (var k in a) if (Object.prototype.hasOwnProperty.call(a, k)) out[k] = a[k];
+        for (var k2 in b) if (Object.prototype.hasOwnProperty.call(b, k2)) out[k2] = b[k2];
+        return out;
       }
 
       function renderChips(container, items, activeId, onPick) {
@@ -304,14 +318,17 @@
       }
 
       function generateAndShow() {
+        var excluded = mergeMaps(loadMap(USED_KEY), sessionSeen);
         var result = api.buildReview({
           treatmentId: state.treatmentId,
           customReason: state.customReason,
           language: state.language,
-          recent: loadRecent()
+          recent: loadMap(RECENT_KEY),
+          excludeReviews: excluded
         });
         reviewTextEl.value = result.text;
-        saveRecent(result.usedParts);
+        sessionSeen[api.normalizeReview(result.text)] = 1;
+        saveMapKeys(RECENT_KEY, result.usedParts, 35);
         statusMsgEl.textContent = '';
       }
 
@@ -376,6 +393,10 @@
       copyOpenBtn.addEventListener('click', function () {
         var text = (reviewTextEl.value || '').trim();
         if (!text) return;
+
+        var norm = api.normalizeReview(text);
+        sessionSeen[norm] = 1;
+        saveMapKeys(USED_KEY, [norm], 400);
 
         copyText(text, function (copied) {
           statusMsgEl.textContent = copied

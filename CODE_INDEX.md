@@ -8,7 +8,8 @@
 - `TREATMENTS`: Array of `{ id, label }` (`back`, `knee`, `sports`, `rehab`, `general`, `other`)
 - `LANGUAGES`: Array of `{ id, label }` (`hinglish`, `hindi`, `english`)
 - `sanitizeReason(raw)`: Strips `<` / `>`, collapses whitespace, trims to 60 characters.
-- `buildReview(options)`: Generates `{ text, language, treatmentId, usedParts }` using `treatmentId`, `customReason`, `language`, and `recent` anti-repeat map.
+- `normalizeReview(text)`: Collapses whitespace, trims, and lowercases review text for exact deduplication.
+- `buildReview(options)`: Generates `{ text, language, treatmentId, usedParts }` using `treatmentId`, `customReason`, `language`, `recent` phrase memory, and `excludeReviews` (retries to avoid returning already-used/posted reviews).
 
 ### `qr.js` (`window.PartapQR` / CommonJS)
 - `encodeMatrix(text)`: Encodes UTF-8 strings (up to 106 bytes, Versions 1–6, EC Level M) into a 2D binary QR module matrix using optimal mask selection.

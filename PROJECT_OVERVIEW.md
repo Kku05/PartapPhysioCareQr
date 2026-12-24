@@ -7,7 +7,7 @@ A zero-dependency static web app for **Partap Physio Care** that helps patients 
 1. Patient scans the clinic QR standee (`standee.html` generates the printable QR pointing to the hosted `index.html`).
 2. **Tap 1 — Reason of Visit:** Choose a preset physiotherapy category (`Back / Neck Pain`, `Knee / Joint Pain`, `Sports Injury`, `Paralysis / Rehab`, `General Physio`) or tap **Other** to type a custom reason.
 3. **Tap 2 — Language:** `Hinglish` (default), `हिन्दी`, or `English`.
-4. **Review Preview:** Immediately displays a natural, casual Haryana-style review (editable, with a `New` shuffle button and `localStorage` anti-repeat memory).
+4. **Review Preview:** Immediately displays a natural, casual Haryana-style review (editable, with a `New` shuffle button, session tracking, and `localStorage` memory so already-used/posted reviews are not shown again on that device).
 5. **Copy & Open Google:** Copies the review text (Clipboard API with `execCommand` fallback for restricted QR scanner WebViews) and redirects to `https://www.google.com/search?q=Partap+physio+care+Gohana#lrd=0x390ded003acdead9:0xe45b41ca3d401837,3,,,,`.
 
 ## Architecture & Files

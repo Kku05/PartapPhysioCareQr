@@ -35,12 +35,19 @@ assert.strictEqual(review.sanitizeReason('  <script>  slip   disc  '), 'script s
   assert(!out.text.includes('{reason}'), 'Blank customReason left placeholder');
 });
 
-// 3. Variety check
+// 3. Variety & already-used exclusion check
 var seen = new Set();
 for (var i = 0; i < 30; i++) {
-  seen.add(review.buildReview({ treatmentId: 'back', language: 'hinglish' }).text);
+  var next = review.buildReview({
+    treatmentId: 'back',
+    language: 'hinglish',
+    excludeReviews: Array.from(seen)
+  });
+  assert(!seen.has(next.text), 'Repeated excluded review: ' + next.text);
+  seen.add(next.text);
 }
-assert(seen.size >= 10, 'Expected at least 10 unique variants in 30 runs, got ' + seen.size);
+assert.strictEqual(seen.size, 30, 'Expected 30/30 unique reviews when excluding previously shown/used ones');
+assert.strictEqual(review.normalizeReview('  Back   Pain  '), 'back pain');
 
 // 4. QR Matrix invariants
 var matrix = qr.encodeMatrix(review.GOOGLE_REVIEW_URL);
