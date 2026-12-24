@@ -8,7 +8,7 @@
   'use strict';
 
   var CLINIC_NAME = 'Partap Physio Care';
-  var GOOGLE_REVIEW_URL = 'https://share.google/qqUPj8QqlDsvFeMH6';
+  var GOOGLE_REVIEW_URL = 'https://www.google.com/search?q=Partap+physio+care+Gohana#lrd=0x390ded003acdead9:0xe45b41ca3d401837,3,,,,';
 
   var TREATMENTS = [
     { id: 'back', label: 'Back / Neck Pain' },

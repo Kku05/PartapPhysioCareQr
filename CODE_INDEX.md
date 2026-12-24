@@ -4,7 +4,7 @@
 
 ### `review.js` (`window.PartapReview` / CommonJS)
 - `CLINIC_NAME`: `'Partap Physio Care'`
-- `GOOGLE_REVIEW_URL`: `'https://share.google/qqUPj8QqlDsvFeMH6'`
+- `GOOGLE_REVIEW_URL`: `'https://www.google.com/search?q=Partap+physio+care+Gohana#lrd=0x390ded003acdead9:0xe45b41ca3d401837,3,,,,'`
 - `TREATMENTS`: Array of `{ id, label }` (`back`, `knee`, `sports`, `rehab`, `general`, `other`)
 - `LANGUAGES`: Array of `{ id, label }` (`hinglish`, `hindi`, `english`)
 - `sanitizeReason(raw)`: Strips `<` / `>`, collapses whitespace, trims to 60 characters.
